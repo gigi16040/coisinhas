@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+ 
+    <title>Coffee's Place | Sua pausa favorita</title>
+
+
+    <meta name="description" content="Coffee's Place: cafés especiais, doces e momentos únicos.">
+
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+<script src="js/script.js"></script>
+
+    <header class="cabecalho">
+
+        <div class="container navegacao">
+
+  
+    <a href="index.html" class="logo">
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+            <path d="M12 23h35v18c0 9-7 15-17 15h-1c-10 0-17-6-17-15V23z"/>
+            <path d="M47 27h5a9 9 0 0 1 0 18h-6"/>
+            <path d="M21 15c-4-5 4-6 1-12"/>
+            <path d="M32 15c-4-5 4-6 1-12"/>
+            <path d="M42 15c-4-5 4-6 1-12"/>
+            <path d="M8 60h47"/>
+        </svg>
+        <span>Coffee's <strong>Place</strong></span>
+    </a>
+    
+
+   
+    <button class="menu-toggle" id="menuToggle"
+            aria-label="Abrir menu" aria-expanded="false">
+        ☰
+    </button>
+
+        
+            <a href="index.html" class="logo">
+
+           
+                <svg viewBox="0 0 64 64" aria-hidden="true">
+                    <path d="M12 23h35v18c0 9-7 15-17 15h-1c-10 0-17-6-17-15V23z"/>
+                    <path d="M47 27h5a9 9 0 0 1 0 18h-6"/>
+                    <path d="M21 15c-4-5 4-6 1-12"/>
+                    <path d="M32 15c-4-5 4-6 1-12"/>
+                    <path d="M42 15c-4-5 4-6 1-12"/>
+                    <path d="M8 60h47"/>
+                </svg>
+
+                <span>Coffee's <strong>Place</strong></span>
+
+            </a>
+
+    
+            <nav class="menu">
+
+                <a href="index.html" class="ativo">Início</a>
+
+                <a href="#destaques">Cardápio</a>
+
+                <a href="#sobre">Sobre nós</a>
+
+                <a href="#contato">Contato</a>
+
+            </nav>
+
+          
+            <a href="#destaques" class="botao botao-menu">
+                Nosso cardápio
+            </a>
+
+        </div>
+
+    </header>
+
+
+<div class="carrinho-overlay" id="carrinhoOverlay"></div>
+
+
+<aside class="carrinho-painel" id="carrinhoPainel"
+       aria-label="Carrinho de compras"
+       aria-hidden="true">
+
+    <div class="carrinho-cabecalho">
+        <h2>Meu carrinho</h2>
+
+        <button id="fecharCarrinho" aria-label="Fechar carrinho">
+            &times;
+        </button>
+    </div>
+
+   
+    <div class="carrinho-itens" id="carrinhoItens">
+        <p class="carrinho-vazio">Seu carrinho está vazio.</p>
+    </div>
+
+   
+    <div class="carrinho-rodape">
+        <div class="carrinho-total">
+            <strong>Total:</strong>
+            <strong id="valorTotal">R$ 0,00</strong>
+        </div>
+
+        <button class="botao botao-principal" id="finalizarCompra">
+            Finalizar pedido
+        </button>
+    </div>
+
+</aside>
+
+
+
+    <main>
+
+        
+
+        <section class="banner">
+
+            <div class="container banner-conteudo">
+
+                <span class="subtitulo">
+                    SEU MOMENTO, SEU CAFÉ
+                </span>
+
+                <h1>
+                    Mais que café,<br>
+                    uma experiência <span>especial.</span>
+                </h1>
+
+                <p>
+                    Um lugar para desacelerar, aproveitar bons momentos
+                    e descobrir o prazer de um café preparado com carinho.
+                </p>
+
+                <div class="banner-botoes">
+
+                    <a href="#destaques" class="botao botao-principal">
+                        Conheça nosso cardápio
+                    </a>
+
+                    <a href="#sobre" class="botao botao-secundario">
+                        Conheça a cafeteria
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+ 
+
+        <section class="destaques" id="destaques">
+
+            <div class="container">
+
+                <div class="titulo-secao">
+                   
+<div class="filtros-produtos">
+
+    <input
+        type="search"
+        id="buscarProduto"
+        placeholder="Pesquisar produto..."
+        aria-label="Pesquisar produtos"
+    >
+
+    <select id="filtroCategoria" aria-label="Filtrar por categoria">
+        <option value="todos">Todas as categorias</option>
+        <option value="cafes">Cafés</option>
+        <option value="doces">Bolos e doces</option>
+        <option value="salgados">Salgados</option>
+        <option value="geladas">Bebidas geladas</option>
+    </select>
+
+</div>
+
+                    <span class="subtitulo">SABORES QUE ENCANTAM</span>
+
+                    <h2>Os favoritos da casa</h2>
+
+                    <p>
+                        Selecionamos algumas delícias para deixar
+                        seu dia ainda mais especial.
+                    </p>
+
+                </div>
+
+
+              
+                <div class="produtos">
+
+              
+                
+<article class="produto-card"
+         data-id="1"
+         data-nome="Café Expresso"
+         data-preco="7.00"
+         data-categoria="cafes">
+
+    <div class="produto-imagem">
+        <img src="img/cafe-expresso.jpg" alt="Café Expresso">
+    </div>
+
+    <div class="produto-info">
+        <span class="categoria">CAFÉS</span>
+        <h3>Café Expresso</h3>
+        <p>Intenso, encorpado e preparado com grãos selecionados.</p>
+
+        <div class="produto-rodape">
+            <span class="preco">R$ 7,00</span>
+            <button class="botao-produto adicionar-carrinho">
+                Adicionar
+            </button>
+        </div>
+    </div>
+</article>
+
+
+
+<article class="produto-card"
+         data-id="2"
+         data-nome="Cappuccino"
+         data-preco="12.00"
+         data-categoria="cafes">
+
+    <div class="produto-imagem">
+        <img src="img/cappuccino.jpg" alt="Cappuccino">
+    </div>
+
+    <div class="produto-info">
+        <span class="categoria">CAFÉS</span>
+        <h3>Cappuccino</h3>
+        <p>Café com leite cremoso e espuma.</p>
+
+        <div class="produto-rodape">
+            <span class="preco">R$ 12,00</span>
+            <button class="botao-produto adicionar-carrinho">
+                Adicionar
+            </button>
+        </div>
+    </div>
+</article>
+
+
+
+<article class="produto-card"
+         data-id="3"
+         data-nome="Croissant"
+         data-preco="9.00"
+         data-categoria="salgados">
+
+    <div class="produto-imagem">
+        <img src="img/croissant.jpg" alt="Croissant">
+    </div>
+
+    <div class="produto-info">
+        <span class="categoria">SALGADOS</span>
+        <h3>Croissant</h3>
+        <p>Massa folhada, sabor delicado e textura crocante.</p>
+
+        <div class="produto-rodape">
+            <span class="preco">R$ 9,00</span>
+            <button class="botao-produto adicionar-carrinho">
+                Adicionar
+            </button>
+        </div>
+    </div>
+</article>
+
+                            <div class="produto-rodape">
+
+                                <span class="preco">R$ 7,00</span>
+
+                                <a href="#contato" class="botao-produto">
+                                    Conhecer
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+                   
+                   
+
+                            <div class="produto-rodape">
+
+                                <span class="preco">R$ 12,00</span>
+
+                                <a href="#contato" class="botao-produto">
+                               
+
+                            <div class="produto-rodape">
+
+                                <span class="preco">R$ 9,00</span>
+
+                                <a href="#contato" class="botao-produto">
+                                    Conhecer
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+
+              
+                <div class="centralizar">
+
+                    <a href="#contato" class="botao botao-principal">
+                        Ver mais opções
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+      
+
+        <section class="sobre" id="sobre">
+
+            <div class="container sobre-conteudo">
+
+                <div class="sobre-imagem">
+
+                    <img
+                        src="img/banner.jpg"
+                        alt="Ambiente aconchegante da Coffee's Place"
+                    >
+
+                </div>
+
+                <div class="sobre-texto">
+
+                    <span class="subtitulo">UM LUGAR ESPECIAL</span>
+
+                    <h2>Seu novo cantinho favorito.</h2>
+
+                    <p>
+                        A Coffee's Place nasceu com a ideia de transformar
+                        pequenos momentos em experiências especiais.
+                    </p>
+
+                    <p>
+                        Aqui, cada café é preparado com cuidado e cada
+                        detalhe do ambiente foi pensado para proporcionar
+                        conforto, qualidade e boas lembranças.
+                    </p>
+
+                    <a href="#contato" class="botao botao-principal">
+                        Venha nos conhecer
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <section class="contato" id="contato">
+
+            <div class="container contato-conteudo">
+
+                <span class="subtitulo">ESTAMOS TE ESPERANDO</span>
+
+                <h2>Seu próximo café favorito está aqui.</h2>
+
+                <p>
+                    Faça uma pausa na rotina e aproveite
+                    um momento especial na Coffee's Place.
+                </p>
+
+                <div class="informacoes-contato">
+
+                    <div>
+                        <strong>Horário de funcionamento</strong>
+                        <span>Segunda a sábado: 08h às 20h</span>
+                    </div>
+
+                    <div>
+                        <strong>Localização</strong>
+                        <span>Endereço da cafeteria</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+
+
+    <footer class="rodape">
+
+        <div class="container rodape-conteudo">
+
+            <a href="index.html" class="logo logo-rodape">
+
+                <svg viewBox="0 0 64 64" aria-hidden="true">
+                    <path d="M12 23h35v18c0 9-7 15-17 15h-1c-10 0-17-6-17-15V23z"/>
+                    <path d="M47 27h5a9 9 0 0 1 0 18h-6"/>
+                    <path d="M21 15c-4-5 4-6 1-12"/>
+                    <path d="M32 15c-4-5 4-6 1-12"/>
+                    <path d="M42 15c-4-5 4-6 1-12"/>
+                    <path d="M8 60h47"/>
+                </svg>
+
+                <span>Coffee's <strong>Place</strong></span>
+
+            </a>
+
+            <p>
+                Café, conforto e bons momentos.
+            </p>
+
+            <div class="rodape-links">
+
+                <a href="index.html">Início</a>
+
+                <a href="#destaques">Cardápio</a>
+
+                <a href="#sobre">Sobre nós</a>
+
+                <a href="#contato">Contato</a>
+
+            </div>
+
+            <span class="copyright">
+                © 2026 Coffee's Place. Todos os direitos reservados.
+            </span>
+
+        </div>
+
+    </footer>
+
+</body>
+
+</html>
